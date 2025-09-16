@@ -24,11 +24,19 @@
 		"commands": [
 			{
 				"command": "jsx-to-svg.previewSvg",
-				"title": "Preview as SVG"
+				"title": "Preview as SVG",
+				"icon": "$(open-preview)"
 			}
 		],
 		"menus": {
 			"explorer/context": [
+				{
+					"when": "resourceLangId == javascript || resourceLangId == javascriptreact",
+					"command": "jsx-to-svg.previewSvg",
+					"group": "navigation"
+				}
+			],
+			"editor/title": [
 				{
 					"when": "resourceLangId == javascript || resourceLangId == javascriptreact",
 					"command": "jsx-to-svg.previewSvg",

@@ -73,9 +73,16 @@ function getWebviewContent(svg) {
 	  <meta charset="UTF-8">
 	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	  <title>JSX to SVG</title>
+	  <style>
+	  /* chessboard-like transparent background */
+	  .chessboard-bg {
+	  	background-image: conic-gradient(#ccc 0 25%, #fff 25% 50%, #ccc 50% 75%, #fff 75%);
+	  	background-size: 20px 20px;
+	  }
+	  </style>
   </head>
-  <body style="background:#FAFAFA;padding:1rem">
-	  ${svg}
+  <body class="chessboard-bg">
+      ${svg}
   </body>
   </html>`;
 }

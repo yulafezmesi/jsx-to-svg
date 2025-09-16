@@ -16,7 +16,18 @@ function activate(context) {
 	// The command has been defined in the package.json file
 	// Now provide the implementation of the command with  registerCommand
 	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('jsx-to-svg.previewSvg', async function ({ fsPath }) {
+	const disposable = vscode.commands.registerCommand('jsx-to-svg.previewSvg', async function (uri) {
+		let fsPath;
+		if (uri) {
+			// user clicked the context menu or the top-right preview button
+			fsPath = uri.fsPath;
+		} else if (vscode.window.activeTextEditor) {
+			// user ran from Command Palette
+			fsPath = vscode.window.activeTextEditor.document.uri.fsPath;
+		} else {
+			vscode.window.showErrorMessage("[jsx-to-svg] No file selected or opened.");
+			return;
+		}
 
 		const jsx = fs.readFileSync(fsPath).toString();
 		// The code you place here will be executed every time your command is executed

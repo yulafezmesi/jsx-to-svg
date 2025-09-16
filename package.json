@@ -30,7 +30,7 @@
 		"menus": {
 			"explorer/context": [
 				{
-					"when": "resourceLangId == javascript",
+					"when": "resourceLangId == javascript || resourceLangId == javascriptreact",
 					"command": "jsx-to-svg.previewSvg",
 					"group": "navigation"
 				}

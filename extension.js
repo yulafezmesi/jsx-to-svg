@@ -37,7 +37,7 @@ function activate(context) {
 				const panel = vscode.window.createWebviewPanel(
 					'svgRender',
 					'JSX to SVG',
-					vscode.ViewColumn.One,
+					vscode.ViewColumn.Beside, // show preview at the right
 					{}
 				);
 				// And set its HTML content
